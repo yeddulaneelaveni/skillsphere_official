@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courses - SkillSphere</title>
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  background:#f5f7fb;
+}
+
+/* NAVBAR */
+.navbar{
+  width:100%;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(2,6,23,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #1f2937;
+}
+
+/* CONTAINER */
+.nav-container{
+  max-width:1200px;
+  margin:auto;
+  padding:16px 40px; /* 🔥 PERFECT PADDING */
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* LEFT */
+.nav-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:600;
+  font-size:18px;
+  color:#e2e8f0;
+}
+
+.nav-left svg{
+  width:22px;
+  height:22px;
+  color:#8b5cf6;
+}
+
+/* CENTER */
+.nav-center{
+  display:flex;
+  gap:30px;
+  list-style:none;
+}
+
+.nav-center a{
+  text-decoration:none;
+  color:#94a3b8;
+  font-size:15px;
+  transition:0.3s;
+  position:relative;
+}
+
+/* HOVER UNDERLINE EFFECT */
+.nav-center a::after{
+  content:"";
+  position:absolute;
+  bottom:-5px;
+  left:0;
+  width:0%;
+  height:2px;
+  background:linear-gradient(90deg,#8b5cf6,#ec4899);
+  transition:0.3s;
+}
+
+.nav-center a:hover{
+  color:#e2e8f0;
+}
+
+.nav-center a:hover::after{
+  width:100%;
+}
+
+/* RIGHT */
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+/* USER NAME */
+#userName{
+  font-size:14px;
+  color:#94a3b8;
+}
+
+/* LOGIN BUTTON */
+.login-btn{
+  padding:8px 18px;
+  border-radius:8px;
+  text-decoration:none;
+  font-size:14px;
+  color:white;
+  background:linear-gradient(90deg,#8b5cf6,#ec4899);
+  transition:0.3s;
+}
+
+.login-btn:hover{
+  box-shadow:0 5px 20px rgba(139,92,246,0.4);
+}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,#3b82f6,#a855f7);
+  color:#fff;
+  padding:60px 40px;
+}
+
+.hero h1{
+  font-size:40px;
+}
+
+.hero p{
+  margin-top:10px;
+}
+
+/* FILTER */
+.filter{
+  padding:30px 40px;
+  display:flex;
+  gap:15px;
+}
+
+.filter button{
+  border:none;
+  padding:10px 18px;
+  border-radius:10px;
+  cursor:pointer;
+  background:#e5e7eb;
+}
+
+.filter .active{
+  background:#2563eb;
+  color:#fff;
+}
+
+/* GRID */
+.course-container{
+  padding:20px 40px 60px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+
+/* CARD */
+.card{
+  background:white;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  transition:0.3s;
+  display:flex;
+  flex-direction:column;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card img{
+  width:100%;
+  height:160px;
+  object-fit:contain;   /* IMPORTANT: not cover */
+  background:#f8fafc;   /* light bg for icons */
+  padding:20px;         /* gives breathing space */
+}
+
+.card-content{
+  padding:20px;
+}
+
+.card h3{
+  margin-bottom:5px;
+}
+
+.card p{
+  color:#6b7280;
+  font-size:14px;
+}
+.card-content{
+  padding:15px;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.card{
+  padding:20px;
+  border-radius:16px;
+}
+
+.card h3{
+  margin-top:10px;
+}
+/* BUTTONS */
+.btn-group{
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+
+.btn{
+  flex:1;
+  text-align:center;
+  padding:10px;
+  border-radius:10px;
+  text-decoration:none;
+  font-size:14px;
+}
+
+.roadmap-btn{
+  background:#e0e7ff;
+  color:#2563eb;
+}
+
+.start-btn{
+  background:#2563eb;
+  color:#fff;
+}
+.view-btn{
+  display:inline-block;
+  padding:10px 18px;
+  border-radius:8px;
+  background:#1e293b;
+  color:#e2e8f0;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+.view-btn:hover{
+  background:#3b82f6;
+  color:white;
+}
+/* BUTTON GROUP */
+.btn-group{
+  display:flex;
+  gap:12px;
+  margin-top:12px;
+}
+
+/* VIEW ROADMAP (DARK BUTTON) */
+.view-btn{
+  padding:10px 18px;
+  border-radius:12px;
+  background:#1e293b;
+  color:#e2e8f0;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:500;
+  transition:0.3s;
+  border:1px solid #334155;
+}
+
+.view-btn:hover{
+  background:#334155;
+}
+
+/* START LEARNING (PRIMARY BUTTON) */
+.start-btn{
+  padding:10px 18px;
+  border-radius:12px;
+  border:none;
+  font-size:14px;
+  font-weight:500;
+  color:white;
+  cursor:pointer;
+  background:linear-gradient(90deg,#8b5cf6,#ec4899);
+  transition:0.3s;
+}
+
+.start-btn:hover{
+  box-shadow:0 6px 20px rgba(139,92,246,0.4);
+}
+/* FOOTER */
+.footer {
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 70px 0 20px;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* GRID */
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+/* LOGO */
+.logo {
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* LOGO ICON */
+.logo svg {
+  width: 20px;
+  height: 20px;
+  stroke: #60a5fa;
+}
+
+/* TEXT */
+.footer-text {
+  margin-top: 15px;
+  color: #9ca3af;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* HEADINGS */
+.footer-col h4 {
+  margin-bottom: 15px;
+  font-size: 15px;
+}
+
+/* LINKS */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col a {
+  text-decoration: none;
+  color: #9ca3af;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.footer-col a:hover {
+  color: #ffffff;
+}
+
+/* CONTACT */
+.footer-col p {
+  font-size: 14px;
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+
+/* SOCIAL ICONS */
+.socials {
+  display: flex;
+  gap: 16px;
+}
+
+.socials a {
+  color: #9ca3af;
+  transition: all 0.3s ease;
+}
+
+.socials svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
+}
+
+.socials a:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* BOTTOM */
+.footer-bottom {
+  margin-top: 40px;
+  border-top: 1px solid #1f2937;
+  text-align: center;
+  padding-top: 20px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+.how-section{
+  padding:80px;
+  text-align:center;
+  background:#f8fafc;
+}
+
+.how-section h2{
+  font-size:30px;
+  font-weight:600;
+  color:#0f172a;
+}
+
+.subtitle{
+  margin-top:10px;
+  color:#64748b;
+  font-size:15px;
+}
+
+.footer-logo{
+  width: 140px;
+  margin-bottom: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+
+    <div class="nav-left">
+      <i data-lucide="graduation-cap"></i>
+      <span>SkillSphere</span>
+    </div>
+
+    <ul class="nav-center">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <span id="userName"></span>
+      <a href="auth.html" class="login-btn">Login</a>
+    </div>
+
+  </div>
+</nav>
+
+<!-- ICON SCRIPT (ONLY ONE) -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Explore Our Courses</h1>
+  <p>Choose from a wide range of courses</p>
+</div>
+
+<!-- FILTER -->
+<div class="filter">
+  <button class="active" onclick="filterCourses('ALL',event)">All</button>
+  <button onclick="filterCourses('CSE',event)">CSE</button>
+  <button onclick="filterCourses('AI/ML',event)">AI/ML</button>
+  <button onclick="filterCourses('ECE',event)">ECE</button>
+  <button onclick="filterCourses('EEE',event)">EEE</button>
+  <button onclick="filterCourses('TOOLS',event)">Tools</button>
+</div>
+
+<!-- COURSES -->
+<div id="courseContainer" class="course-container"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+
+    <!-- LEFT -->
+    <div class="footer-col">
+      <h3 class="logo">
+        <i data-lucide="graduation-cap"></i> Skillsphere
+      </h3>
+      <p class="footer-text">
+        Empowering students to learn skills, build careers, and become job-ready professionals.
+      </p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Courses</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Email: skillsphere@gmail.com</p>
+      <p>Phone: 0000000000</p>
+      <p>Address: pdtr,</p>
+    </div>
+
+    <!-- SOCIAL -->
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <div class="socials">
+        <a href="#"><i data-lucide="facebook"></i></a>
+        <a href="#"><i data-lucide="twitter"></i></a>
+        <a href="#"><i data-lucide="linkedin"></i></a>
+        <a href="#"><i data-lucide="instagram"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+    © 2026 Skillsphere. All rights reserved.
+  </div>
+</footer>
+</script>
+<!-- LUCIDE ICONS -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+
+<script>
+
+const courses = [
+
+/* ================= CSE (15) ================= */
+{title:"C++",cat:"CSE",branch:"cse",slug:"cpp",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg"},
+
+{title:"Java",cat:"CSE",branch:"cse",slug:"java",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"},
+
+{title:"DBMS",cat:"CSE",branch:"cse",slug:"dbms",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"},
+
+{title:"Python",cat:"CSE",branch:"cse",slug:"python",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"},
+
+{title:"Computer Networks",cat:"CSE",branch:"cse",slug:"cn",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/networkx/networkx-original.svg"},
+
+{title:"Software Engineering",cat:"CSE",branch:"cse",slug:"se",
+img:"/images/se.jpg"},
+
+{title:"Web Development",cat:"CSE",branch:"cse",slug:"web",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"},
+
+{title:"Mobile App Development",cat:"CSE",branch:"cse",slug:"mobile",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg"},
+
+{title:"Cloud Computing",cat:"CSE",branch:"cse",slug:"cloud",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg"},
+
+{title:"Cyber Security",cat:"CSE",branch:"cse",slug:"cyber",
+img:"https://cdn-icons-png.flaticon.com/512/3064/3064197.png"},
+
+{title:"Data Science",cat:"CSE",branch:"cse",slug:"ds",
+img:"https://cdn-icons-png.flaticon.com/512/2103/2103633.png"},
+
+{title:"Quantum Computing",cat:"CSE",branch:"cse",slug:"quantum",
+img:"https://cdn-icons-png.flaticon.com/512/10349/10349927.png"},
+
+{title:"Blockchain Technology",cat:"CSE",branch:"cse",slug:"blockchain",
+img:"https://cdn-icons-png.flaticon.com/512/2091/2091665.png"},
+
+{title:"System Design",cat:"CSE",branch:"cse",slug:"sd",
+img:"https://cdn-icons-png.flaticon.com/512/1828/1828919.png"},
+
+{title:"DevOps",cat:"CSE",branch:"cse",slug:"devops",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"},
+
+{title:"Prompt Engineering",cat:"CSE",branch:"cse",slug:"prompt",
+img:"https://cdn-icons-png.flaticon.com/512/4712/4712035.png"},
+
+{title:"Power BI",cat:"CSE",branch:"cse",slug:"powerbi",
+img:"/images/powerbi.jpg"},
+
+{title:"Automation Testing",cat:"CSE",branch:"cse",slug:"automation",
+img:"https://cdn-icons-png.flaticon.com/512/1055/1055687.png"},
+
+/* ================= AI/ML (15) ================= */
+{title:"Python for AI",cat:"AI/ML",branch:"aiml",slug:"python-ai",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"},
+
+{title:"Machine Learning",cat:"AI/ML",branch:"aiml",slug:"ml",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg"},
+
+{title:"Deep Learning",cat:"AI/ML",branch:"aiml",slug:"dl",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg"},
+
+{title:"Neural Networks",cat:"AI/ML",branch:"aiml",slug:"nn",
+img:"https://cdn-icons-png.flaticon.com/512/4712/4712109.png"},
+
+{title:"NLP",cat:"AI/ML",branch:"aiml",slug:"nlp",
+img:"https://cdn-icons-png.flaticon.com/512/4248/4248443.png"},
+
+{title:"Computer Vision",cat:"AI/ML",branch:"aiml",slug:"cv",
+img:"https://cdn-icons-png.flaticon.com/512/2721/2721264.png"},
+
+{title:"Reinforcement Learning",cat:"AI/ML",branch:"aiml",slug:"rl",
+img:"https://cdn-icons-png.flaticon.com/512/3135/3135715.png"},
+
+{title:"Data Science & Analytics",cat:"AI/ML",branch:"aiml",slug:"ds-analytics",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg"},
+
+{title:"Big Data Technologies",cat:"AI/ML",branch:"aiml",slug:"bigdata",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg"},
+
+{title:"AI Ethics",cat:"AI/ML",branch:"aiml",slug:"ethics",
+img:"https://cdn-icons-png.flaticon.com/512/190/190411.png"},
+
+{title:"Robotics",cat:"AI/ML",branch:"aiml",slug:"robotics",
+img:"https://cdn-icons-png.flaticon.com/512/4712/4712035.png"},
+
+{title:"MLOps",cat:"AI/ML",branch:"aiml",slug:"mlops",
+img:"https://cdn-icons-png.flaticon.com/512/4248/4248443.png"},
+
+{title:"Generative AI",cat:"AI/ML",branch:"aiml",slug:"genai",
+img:"https://cdn-icons-png.flaticon.com/512/4712/4712109.png"},
+
+
+/* ================= ECE (15) ================= */
+{title:"Analog Electronics",cat:"ECE",branch:"ece",slug:"analog",
+img:"https://cdn-icons-png.flaticon.com/512/2920/2920277.png"},
+
+{title:"Digital Electronics",cat:"ECE",branch:"ece",slug:"digital",
+img:"https://cdn-icons-png.flaticon.com/512/1055/1055687.png"},
+
+{title:"Signals & Systems",cat:"ECE",branch:"ece",slug:"signals",
+img:"https://cdn-icons-png.flaticon.com/512/4149/4149676.png"},
+
+{title:"Digital Signal Processing",cat:"ECE",branch:"ece",slug:"dsp",
+img:"https://cdn-icons-png.flaticon.com/512/906/906175.png"},
+
+{title:"Microprocessors",cat:"ECE",branch:"ece",slug:"micro",
+img:"https://cdn-icons-png.flaticon.com/512/1995/1995574.png"},
+
+{title:"Embedded Systems",cat:"ECE",branch:"ece",slug:"embedded",
+img:"/images/embedded.png"},
+
+{title:"VLSI Design",cat:"ECE",branch:"ece",slug:"vlsi",
+img:"https://cdn-icons-png.flaticon.com/512/2821/2821637.png"},
+
+{title:"Wireless&Mobile Communication",cat:"ECE",branch:"ece",slug:"wlmc",
+img:"/images/wiremobile.png"},
+
+{title:"IoT",cat:"ECE",branch:"ece",slug:"iot",
+img:"/images/iot.png"},
+
+{title:"Robotics & Automation",cat:"ECE",branch:"ece",slug:"robotics",
+img:"https://cdn-icons-png.flaticon.com/512/4712/4712035.png"},
+
+{title:"Control Systems",cat:"ECE",branch:"ece",slug:"control",
+img:"https://cdn-icons-png.flaticon.com/512/2920/2920277.png"},
+
+{title:"Satellite Communication",cat:"ECE",branch:"ece",slug:"satellite",
+img:"https://cdn-icons-png.flaticon.com/512/3212/3212608.png"},
+
+{title:"Radar Systems",cat:"ECE",branch:"ece",slug:"radar",
+img:"https://cdn-icons-png.flaticon.com/512/483/483361.png"},
+
+{title:"Optical Communication",cat:"ECE",branch:"ece",slug:"optical",
+img:"https://cdn-icons-png.flaticon.com/512/1041/1041916.png"},
+
+
+/* ================= EEE (9) ================= */
+{title:"Electrical Circuits",cat:"EEE",branch:"eee",slug:"circuits",
+img:"/images/ec.jpg"},
+
+{title:"Power Systems",cat:"EEE",branch:"eee",slug:"power",
+img:"/images/power.webp"},
+
+{title:"High Voltage Engineering",cat:"EEE",branch:"eee",slug:"high-voltage",
+img:"/images/highvoltage.jpg"},
+
+{title:"Renewable Energy",cat:"EEE",branch:"eee",slug:"renewable",
+img:"https://cdn-icons-png.flaticon.com/512/869/869869.png"},
+
+{title:"Smart Grid",cat:"EEE",branch:"eee",slug:"smartgrid",
+img:"/images/smartgrid.png"},
+
+{title:"Industrial Automation",cat:"EEE",branch:"eee",slug:"automation",
+img:"/images/automation.png"},
+
+{title:"Electric Vehicles",cat:"EEE",branch:"eee",slug:"ev",
+img:"https://cdn-icons-png.flaticon.com/512/744/744465.png"},
+
+
+/* ================= TOOLS (COMMON FOR ALL BRANCHES) ================= */
+
+{title:"Git",cat:"TOOLS",branch:"tools",slug:"git",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"},
+
+{title:"GitHub",cat:"TOOLS",branch:"tools",slug:"github",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"},
+
+{title:"VS Code",cat:"TOOLS",branch:"tools",slug:"vscode",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"},
+
+{title:"Linux",cat:"TOOLS",branch:"tools",slug:"linux",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg"},
+
+{title:"Figma (UI/UX)",cat:"TOOLS",branch:"tools",slug:"figma",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"},
+
+{title:"Postman",cat:"TOOLS",branch:"tools",slug:"postman",
+img:"https://www.vectorlogo.zone/logos/getpostman/getpostman-icon.svg"},
+
+{title:"Docker",cat:"TOOLS",branch:"tools",slug:"docker",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"},
+
+{title:"Kubernetes",cat:"TOOLS",branch:"tools",slug:"kubernetes",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg"},
+
+{title:"Jupyter Notebook",cat:"TOOLS",branch:"tools",slug:"jupyter",
+img:"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg"},
+
+{title:"Google Colab",cat:"TOOLS",branch:"tools",slug:"colab",
+img:"https://colab.research.google.com/img/colab_favicon_256px.png"}
+
+];
+function renderCourses(data){
+  const container = document.getElementById("courseContainer");
+  container.innerHTML = "";
+
+  data.forEach(course => {
+
+    const link = `roadmaps/${course.branch}/${course.slug}.html`;
+
+    container.innerHTML += `
+      <div class="card">
+        <img src="${course.img}">
+        <h3>${course.title}</h3>
+        <p>${course.cat} • Beginner</p>
+
+        <div class="btn-group">
+          <a href="${link}" class="view-btn">View Roadmap</a>
+          <button onclick="location.href='${link}'" class="start-btn">
+            Start Learning
+          </button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function filterCourses(cat, e){
+  document.querySelectorAll(".filter button")
+    .forEach(btn=>btn.classList.remove("active"));
+
+  e.target.classList.add("active");
+
+  if(cat === "ALL"){
+    renderCourses(courses);
+  } else {
+    renderCourses(courses.filter(c => c.cat === cat));
+  }
+}
+
+renderCourses(courses);
+
+</script>
+
+</body>
+</html>

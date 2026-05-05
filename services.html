@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Services - SkillSphere</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Inter',sans-serif;
+}
+
+body{
+  background:#f8fafc;
+  color:#0f172a;
+}
+
+/* NAVBAR */
+.navbar{
+  width:100%;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(2,6,23,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #1f2937;
+}
+
+/* CONTAINER */
+.nav-container{
+  max-width:1200px;
+  margin:auto;
+  padding:16px 40px; /* 🔥 PERFECT PADDING */
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* LEFT */
+.nav-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:600;
+  font-size:18px;
+  color:#e2e8f0;
+}
+
+.nav-left svg{
+  width:22px;
+  height:22px;
+  color:#8b5cf6;
+}
+
+/* CENTER */
+.nav-center{
+  display:flex;
+  gap:30px;
+  list-style:none;
+}
+
+.nav-center a{
+  text-decoration:none;
+  color:#94a3b8;
+  font-size:15px;
+  transition:0.3s;
+  position:relative;
+}
+
+/* HOVER UNDERLINE EFFECT */
+.nav-center a::after{
+  content:"";
+  position:absolute;
+  bottom:-5px;
+  left:0;
+  width:0%;
+  height:2px;
+  background:linear-gradient(90deg,#8b5cf6,#ec4899);
+  transition:0.3s;
+}
+
+.nav-center a:hover{
+  color:#e2e8f0;
+}
+
+.nav-center a:hover::after{
+  width:100%;
+}
+
+/* RIGHT */
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+/* USER NAME */
+#userName{
+  font-size:14px;
+  color:#94a3b8;
+}
+
+/* LOGIN BUTTON */
+.login-btn{
+  padding:8px 18px;
+  border-radius:8px;
+  text-decoration:none;
+  font-size:14px;
+  color:white;
+  background:linear-gradient(90deg,#8b5cf6,#ec4899);
+  transition:0.3s;
+}
+
+.login-btn:hover{
+  box-shadow:0 5px 20px rgba(139,92,246,0.4);
+}
+/* HERO */
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:90px 80px;
+  background:linear-gradient(90deg,#2563eb 0%, #7c3aed 100%);
+  color:#fff;
+}
+
+.hero h1{
+  font-size:48px;
+  font-weight:600;
+  line-height:1.2;
+}
+
+.hero p{
+  margin-top:14px;
+  color:#e0e7ff;
+}
+
+.hero button{
+  margin-top:20px;
+  background:#fff;
+  border:none;
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:500;
+}
+
+.hero img{
+  width:420px;
+  border-radius:18px;
+}
+
+/* SECTION */
+.section{
+  padding:80px;
+  text-align:center;
+}
+
+.section h2{
+  font-size:30px;
+  font-weight:600;
+}
+
+.section p{
+  margin-top:10px;
+  color:#64748b;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  margin-top:40px;
+}
+
+/* CARD */
+.card{
+  background:#fff;
+  border:1px solid #e2e8f0;
+  border-radius:14px;
+  padding:26px;
+  text-align:left;
+  transition:0.25s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* ICON BOX EXACT COLORS */
+.icon{
+  width:46px;
+  height:46px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:16px;
+}
+
+/* EXACT FIGMA COLORS */
+.blue{background:#e0e7ff;color:#2563eb;}
+.purple{background:#f3e8ff;color:#9333ea;}
+.green{background:#dcfce7;color:#16a34a;}
+.pink{background:#fce7f3;color:#db2777;}
+.orange{background:#ffedd5;color:#ea580c;}
+.cyan{background:#cffafe;color:#0891b2;}
+
+.card h3{
+  font-size:16px;
+  font-weight:600;
+}
+
+.card p{
+  font-size:14px;
+  color:#64748b;
+  margin-top:6px;
+  line-height:1.5;
+}
+
+.card button{
+  margin-top:16px;
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #e2e8f0;
+  background:#f8fafc;
+  font-size:14px;
+}
+
+/* HOW IT WORKS */
+.center .card{
+  text-align:center;
+}
+
+/* FORM */
+.form-section{
+  padding:90px;
+  text-align:center;
+  background:linear-gradient(90deg,#2563eb,#7c3aed);
+  color:#fff;
+}
+
+.form-box{
+  background:#fff;
+  padding:28px;
+  border-radius:16px;
+  max-width:650px;
+  margin:30px auto;
+  text-align:left;
+}
+
+.form-box label{
+  font-size:13px;
+  font-weight:500;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea{
+  width:100%;
+  margin-top:8px;
+  margin-bottom:14px;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #e2e8f0;
+}
+
+.form-box textarea{
+  height:110px;
+}
+
+.form-box button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:#3b82f6;
+  color:#fff;
+}
+
+/* FOOTER */
+.footer {
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 70px 0 20px;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* GRID */
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+/* LOGO */
+.logo {
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* LOGO ICON */
+.logo svg {
+  width: 20px;
+  height: 20px;
+  stroke: #60a5fa;
+}
+
+/* TEXT */
+.footer-text {
+  margin-top: 15px;
+  color: #9ca3af;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* HEADINGS */
+.footer-col h4 {
+  margin-bottom: 15px;
+  font-size: 15px;
+}
+
+/* LINKS */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col a {
+  text-decoration: none;
+  color: #9ca3af;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.footer-col a:hover {
+  color: #ffffff;
+}
+
+/* CONTACT */
+.footer-col p {
+  font-size: 14px;
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+
+/* SOCIAL ICONS */
+.socials {
+  display: flex;
+  gap: 16px;
+}
+
+.socials a {
+  color: #9ca3af;
+  transition: all 0.3s ease;
+}
+
+.socials svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
+}
+
+.socials a:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* BOTTOM */
+.footer-bottom {
+  margin-top: 40px;
+  border-top: 1px solid #1f2937;
+  text-align: center;
+  padding-top: 20px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+.how-section{
+  padding:80px;
+  text-align:center;
+  background:#f8fafc;
+}
+
+.how-section h2{
+  font-size:30px;
+  font-weight:600;
+  color:#0f172a;
+}
+
+.subtitle{
+  margin-top:10px;
+  color:#64748b;
+  font-size:15px;
+}
+
+/* GRID */
+.how-grid{
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+
+/* CARD */
+.how-card{
+  background:#ffffff;
+  border:1px solid #e2e8f0;
+  border-radius:16px;
+  padding:32px 24px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.how-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 25px rgba(0,0,0,0.06);
+}
+
+/* ICON BASE */
+.icon{
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 20px;
+}
+
+/* EXACT FIGMA COLORS */
+.blue{
+  background:#e0e7ff;
+  color:#2563eb;
+}
+
+.purple{
+  background:#f3e8ff;
+  color:#9333ea;
+}
+
+.green{
+  background:#dcfce7;
+  color:#16a34a;
+}
+
+/* TEXT */
+.how-card h3{
+  font-size:16px;
+  font-weight:600;
+  margin-bottom:8px;
+  color:#0f172a;
+}
+
+.how-card p{
+  font-size:14px;
+  color:#64748b;
+  line-height:1.6;
+}
+
+.why-section{
+  padding:80px;
+  text-align:center;
+  background:#f8fafc;
+}
+
+.why-section h2{
+  font-size:30px;
+  font-weight:600;
+  color:#0f172a;
+}
+
+.subtitle{
+  margin-top:10px;
+  font-size:15px;
+  color:#64748b;
+}
+
+/* GRID */
+.why-grid{
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+}
+
+/* CARD */
+.why-card{
+  background:#ffffff;
+  border:1px solid #e2e8f0;
+  border-radius:16px;
+  padding:36px 24px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.why-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 25px rgba(0,0,0,0.06);
+}
+
+/* ICON STYLE (NO BACKGROUND) */
+.icon{
+  width:42px;
+  height:42px;
+  margin-bottom:18px;
+}
+
+/* EXACT COLORS */
+.green{color:#16a34a;}
+.blue{color:#2563eb;}
+.purple{color:#9333ea;}
+.orange{color:#ea580c;}
+
+/* TEXT */
+.why-card h3{
+  font-size:16px;
+  font-weight:600;
+  margin-bottom:8px;
+  color:#0f172a;
+}
+
+.why-card p{
+  font-size:14px;
+  color:#64748b;
+  line-height:1.6;
+}
+/* SECTION BACKGROUND */
+.contact-section{
+  background: linear-gradient(90deg, #2563eb 0%, #9333ea 100%);
+  padding: 80px 20px 100px;
+  text-align: center;
+}
+
+/* HEADER */
+.contact-header h1{
+  color: #ffffff;
+  font-size: 42px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.contact-header p{
+  color: #e0e7ff;
+  font-size: 16px;
+  margin-bottom: 40px;
+}
+
+/* FORM CARD */
+.form-container{
+  display: flex;
+  justify-content: center;
+}
+
+form{
+  background: #ffffff;
+  padding: 30px 40px;
+  border-radius: 16px;
+  width: 600px;
+  text-align: left;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* LABELS */
+form label{
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* INPUTS */
+form input,
+form select,
+form textarea{
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #f1f5f9;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+/* TEXTAREA */
+form textarea{
+  height: 120px;
+  resize: none;
+}
+
+/* BUTTON */
+form button{
+  width: 100%;
+  padding: 14px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover{
+  background: #1d4ed8;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+
+    <!-- LEFT -->
+    <div class="nav-left">
+      <i data-lucide="graduation-cap"></i>
+      <span>SkillSphere</span>
+    </div>
+
+    <!-- CENTER -->
+    <ul class="nav-center">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+
+    <!-- RIGHT -->
+    <div class="nav-right">
+      <span id="userName"></span>
+      <a href="auth.html" class="login-btn" id="loginBtn">Login</a>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>We Help You Build,<br>Grow, and Scale Digitally</h1>
+    <p>Professional web development, design, content, and digital marketing services tailored to your business needs.</p>
+    <button>Get a Free Consultation</button>
+  </div>
+
+  <img src="https://images.unsplash.com/photo-1587614382346-4ec70e388b28">
+</section>
+
+<!-- SERVICES -->
+<section class="section">
+  <h2>Our Services</h2>
+  <p>Comprehensive digital solutions to help your business thrive online</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon blue"><i data-lucide="code"></i></div>
+      <h3>Web Development</h3>
+      <p>Build responsive modern websites with clean code.</p>
+      <button>Learn More</button>
+    </div>
+
+    <div class="card">
+      <div class="icon purple"><i data-lucide="palette"></i></div>
+      <h3>UI/UX Design</h3>
+      <p>Create clean and user-friendly designs.</p>
+      <button>Learn More</button>
+    </div>
+
+    <div class="card">
+      <div class="icon green"><i data-lucide="pen-tool"></i></div>
+      <h3>Content Writing</h3>
+      <p>SEO optimized content that ranks.</p>
+      <button>Learn More</button>
+    </div>
+
+    <div class="card">
+      <div class="icon pink"><i data-lucide="share-2"></i></div>
+      <h3>Social Media Management</h3>
+      <p>Grow your presence strategically.</p>
+      <button>Learn More</button>
+    </div>
+
+    <div class="card">
+      <div class="icon orange"><i data-lucide="image"></i></div>
+      <h3>Graphic Design</h3>
+      <p>Creative branding and visuals.</p>
+      <button>Learn More</button>
+    </div>
+
+    <div class="card">
+      <div class="icon blue"><i data-lucide="file-text"></i></div>
+      <h3>Resume & Portfolio</h3>
+      <p>ATS friendly resumes & portfolios.</p>
+      <button>Learn More</button>
+    </div>
+
+  </div>
+</section>
+
+<script>
+lucide.createIcons();
+</script>
+<section class="how-section">
+  <h2>How It Works</h2>
+  <p class="subtitle">Simple, transparent process from start to finish</p>
+
+  <div class="how-grid">
+
+    <!-- Card 1 -->
+    <div class="how-card">
+      <div class="icon blue">
+        <i data-lucide="clipboard-check"></i>
+      </div>
+      <h3>1. Submit Requirement</h3>
+      <p>
+        Tell us about your project goals, timeline,
+        and specific needs through our contact form.
+      </p>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="how-card">
+      <div class="icon purple">
+        <i data-lucide="lightbulb"></i>
+      </div>
+      <h3>2. We Plan & Design</h3>
+      <p>
+        Our team creates a detailed plan and design
+        mockups for your approval before development.
+      </p>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="how-card">
+      <div class="icon green">
+        <i data-lucide="rocket"></i>
+      </div>
+      <h3>3. We Deliver & Support</h3>
+      <p>
+        We deliver high-quality work on time and
+        provide ongoing support to ensure your success.
+      </p>
+    </div>
+
+  </div>
+</section>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+
+<section class="why-section">
+
+  <h2>Why Choose Us</h2>
+  <p class="subtitle">What makes us different from the rest</p>
+
+  <div class="why-grid">
+
+    <!-- Card 1 -->
+    <div class="why-card">
+      <i data-lucide="dollar-sign" class="icon green"></i>
+      <h3>Affordable Pricing</h3>
+      <p>Quality services at prices that fit your budget</p>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="why-card">
+      <i data-lucide="clock" class="icon blue"></i>
+      <h3>Fast Delivery</h3>
+      <p>Quick turnaround without compromising quality</p>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="why-card">
+      <i data-lucide="sparkles" class="icon purple"></i>
+      <h3>Creative Excellence</h3>
+      <p>Fresh, student-focused creativity and innovation</p>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="why-card">
+      <i data-lucide="users" class="icon orange"></i>
+      <h3>Personalized Support</h3>
+      <p>Dedicated support tailored to your needs</p>
+    </div>
+
+  </div>
+
+</section>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+
+<section class="contact-section">
+  <div class="contact-header">
+    <h1>Tell Us What You Need</h1>
+    <p>Share your project details and we'll get back to you within 24 hours</p>
+  </div>
+
+  <div class="form-container">
+    <form>
+      
+      <label>Full Name *</label>
+      <input type="text" placeholder="John Doe" />
+
+      <label>Email Address *</label>
+      <input type="email" placeholder="john@example.com" />
+
+      <label>Service Required *</label>
+      <select>
+        <option>Select a service</option>
+        <option>Web Development</option>
+        <option>UI/UX Design</option>
+        <option>SEO</option>
+      </select>
+
+      <label>Project Details *</label>
+      <textarea placeholder="Tell us about your project, timeline, and any specific requirements..."></textarea>
+
+      <button type="submit">Submit Request</button>
+
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+
+    <!-- LEFT -->
+    <div class="footer-col">
+      <h3 class="logo">
+        <i data-lucide="graduation-cap"></i> Skillsphere
+      </h3>
+      <p class="footer-text">
+        Empowering students to learn skills, build careers, and become job-ready professionals.
+      </p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Courses</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Email: skillsphere@gmail.com</p>
+      <p>Phone: 0000000000</p>
+      <p>Address: pdtr,</p>
+    </div>
+
+    <!-- SOCIAL -->
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <div class="socials">
+        <a href="#"><i data-lucide="facebook"></i></a>
+        <a href="#"><i data-lucide="twitter"></i></a>
+        <a href="#"><i data-lucide="linkedin"></i></a>
+        <a href="#"><i data-lucide="instagram"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+    © 2026 Skillsphere. All rights reserved.
+  </div>
+</footer>
+</script>
+<!-- LUCIDE ICONS -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+</body>
+</html>

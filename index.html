@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>SkillSphere</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container nav-container">
+
+    <!-- LEFT -->
+    <div class="nav-left">
+      <i data-lucide="graduation-cap"></i>
+      <span>SkillSphere</span>
+    </div>
+
+    <!-- CENTER -->
+    <ul class="nav-center">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+
+<div class="nav-right">
+  <span id="userName"></span>
+  <a href="auth.html" class="login-btn" id="loginBtn">Login</a>
+</div>
+
+  </div>
+</nav>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+
+<!-- LUCIDE ICON SCRIPT -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-container">
+
+      <div class="hero-text">
+        <h1>Learn Skills. Build Career.<br>Get Job Ready.</h1>
+        <p>
+          Master in-demand skills with structured learning paths,
+          expert mentorship, and hands-on projects.
+        </p>
+
+        <div class="buttons">
+          <button class="primary" onclick="window.location.href='courses.html'">
+            Explore Courses
+          </button>
+          <button class="secondary" onclick="openForm()">Get Mentorship</button>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img src="images\hero.jpg" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CARDS -->
+  <section class="features">
+    <div class="container grid">
+
+      <div class="card">
+  <h3>Catch Up New Course</h3>
+  <p>Explore our latest courses designed by industry experts to help you stay ahead in your career.</p>
+  
+  <button class="primary small" onclick="window.location.href='courses.html'">
+    Explore
+  </button>
+</div>
+
+      <div class="card">
+        <h3>Take Services</h3>
+        <p>Get personalized website, mentorship, resume reviews, and career guidance from experienced professionals.</p>
+        <button class="primary small" onclick="window.location.href='services.html'">
+          View Services
+        </button>
+      </div>
+
+    </div>
+  </section>
+<!-- LIVE CLASSES -->
+<section class="live">
+  <div class="container">
+
+    <h2 class="section-title">Upcoming Live Classes</h2>
+    <p class="section-subtitle">
+      Learn directly from industry experts — limited seats available.
+    </p>
+
+    <div class="live-grid">
+
+      <!-- CARD 1 -->
+      <div class="live-card">
+        <span class="badge">LIVE</span>
+
+        <h3>Frontend Bootcamp</h3>
+        <p>Build real-world projects using HTML, CSS & JS</p>
+
+        <div class="meta">
+          <span>28 April</span>
+          <span>7 PM</span>
+        </div>
+
+        <button class="join-btn" onclick="joinLiveClass()">
+           Join Session
+        </button>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="live-card">
+        <span class="badge">LIVE</span>
+
+        <h3>Java + DSA</h3>
+        <p>Crack top tech interviews with structured DSA</p>
+
+        <div class="meta">
+          <span>30 April</span>
+          <span>8 PM</span>
+        </div>
+
+        <button class="join-btn">Join Session</button>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="live-card">
+        <span class="badge">LIVE</span>
+
+        <h3>Resume + Placement</h3>
+        <p>Build ATS resume & unlock referral strategies</p>
+
+        <div class="meta">
+          <span>2 May</span>
+          <span>6 PM</span>
+        </div>
+
+        <button class="join-btn">Join Session</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <div class="container">
+
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-subtitle">
+      Three simple steps to transform your career
+    </p>
+
+    <div class="how-grid">
+
+      <!-- STEP 1 -->
+      <div class="how-card">
+        <lottie-player 
+          src="https://assets2.lottiefiles.com/packages/lf20_kyu7xb1v.json"
+          background="transparent"
+          speed="1"
+          style="width: 80px; height: 80px; margin:auto;"
+          loop autoplay>
+        </lottie-player>
+
+        <h3>Choose Career Path</h3>
+        <p>Select from AI, Web Dev, Data Science based on your interests.</p>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="how-card">
+        <lottie-player 
+          src="https://assets2.lottiefiles.com/packages/lf20_touohxv0.json"
+          background="transparent"
+          speed="1"
+          style="width: 80px; height: 80px; margin:auto;"
+          loop autoplay>
+        </lottie-player>
+
+        <h3>Learn Step by Step</h3>
+        <p>Follow structured learning with videos, assignments & projects.</p>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="how-card">
+        <lottie-player 
+          src="https://assets2.lottiefiles.com/packages/lf20_jcikwtux.json"
+          background="transparent"
+          speed="1"
+          style="width: 80px; height: 80px; margin:auto;"
+          loop autoplay>
+        </lottie-player>
+
+        <h3>Become Job Ready</h3>
+        <p>Build portfolio, get certified & land your dream job.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- LOTTIE SCRIPT (REQUIRED) -->
+<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+
+<section class="mentor">
+  <div class="container mentor-content">
+
+    <!-- ICON -->
+<lottie-player 
+  src="https://assets1.lottiefiles.com/packages/lf20_3rwasyjy.json"
+  background="transparent"
+  speed="1"
+  class="mentor-lottie"
+  loop autoplay>
+</lottie-player>
+
+    <!-- TEXT -->
+    <h2>Need Guidance from a Mentor?</h2>
+
+    <p>
+      Connect with industry experts who can guide you through your learning journey,
+      provide career advice, and help you overcome challenges.
+    </p>
+
+    <!-- BUTTON -->
+    <button class="mentor-btn">Book a Session</button>
+
+  </div>
+</section>
+
+<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+
+<section class="faq">
+  <div class="container">
+
+    <h2 class="faq-title">Frequently Asked Questions</h2>
+    <p class="faq-subtitle">
+      Find answers to common questions about our platform
+    </p>
+
+    <div class="faq-list">
+
+      <!-- ITEM -->
+      <div class="faq-item">
+        <button class="faq-question">
+          How do I enroll in a course?
+          <span class="arrow">⌄</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            Simply browse our course catalog, select the course you're interested in,
+            and click the "Start Learning" button. You can access all course materials immediately.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Are the courses self-paced?
+          <span class="arrow">⌄</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            Yes, most courses are self-paced, allowing you to learn at your convenience.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Will I receive a certificate upon completion?
+          <span class="arrow">⌄</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            Yes, you will receive a verified certificate after completing the course.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Can I access courses on mobile devices?
+          <span class="arrow">⌄</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            Yes, our platform is fully responsive and works on all devices.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          How does mentorship work?
+          <span class="arrow">⌄</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            You can book 1:1 sessions with mentors for guidance, doubt-solving, and career advice.
+          </p>
+        </div>
+      </div>
+
+    </div>
+<script>
+const faqItems = document.querySelectorAll(".faq-item");
+
+faqItems.forEach(item => {
+  const btn = item.querySelector(".faq-question");
+
+  btn.addEventListener("click", () => {
+    item.classList.toggle("active");
+  });
+});
+</script>
+  </div>
+</section>
+
+
+<section class="testimonials">
+  <div class="container">
+
+    <h2 class="test-title">What Students Say</h2>
+    <p class="test-subtitle">
+      Success stories from our learning community
+    </p>
+
+    <div class="test-grid">
+
+      <!-- CARD 1 -->
+      <div class="test-card">
+        <div class="test-header">
+          <div class="avatar blue">SK</div>
+          <div>
+            <h4>Sarah Kumar</h4>
+            <p class="role">Software Engineer</p>
+          </div>
+        </div>
+
+        <div class="stars">★★★★★</div>
+
+        <p class="review">
+          The structured courses and hands-on projects helped me land my first job
+          as a software developer. Highly recommend!
+        </p>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="test-card">
+        <div class="test-header">
+          <div class="avatar purple">RP</div>
+          <div>
+            <h4>Rahul Patel</h4>
+            <p class="role">Data Scientist</p>
+          </div>
+        </div>
+
+        <div class="stars">★★★★★</div>
+
+        <p class="review">
+          The AI/ML course was comprehensive and practical. The mentorship sessions
+          were invaluable in clearing my doubts.
+        </p>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="test-card">
+        <div class="test-header">
+          <div class="avatar green">PM</div>
+          <div>
+            <h4>Priya Mehta</h4>
+            <p class="role">Full Stack Developer</p>
+          </div>
+        </div>
+
+        <div class="stars">★★★★★</div>
+
+        <p class="review">
+          From beginner to job-ready in 6 months! The platform's step-by-step approach
+          made learning enjoyable.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+
+    <!-- LEFT -->
+    <div class="footer-col">
+      <h3 class="logo">
+        <i data-lucide="graduation-cap"></i> Skillsphere
+      </h3>
+      <p class="footer-text">
+        Empowering students to learn skills, build careers, and become job-ready professionals.
+      </p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Courses</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Email: skillsphere3031@gmail.com</p>
+      <p>Phone: 9182107413</p>
+      <p>Address: pdtr,</p>
+    </div>
+
+    <!-- SOCIAL -->
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <div class="socials">
+        <a href="#"><i data-lucide="facebook"></i></a>
+        <a href="#"><i data-lucide="twitter"></i></a>
+        <a href="#"><i data-lucide="linkedin"></i></a>
+        <a href="#"><i data-lucide="instagram"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+    © 2026 Skillsphere. All rights reserved.
+  </div>
+</footer>
+
+<script>
+const user = JSON.parse(localStorage.getItem("loggedInUser"));
+const loginBtn = document.getElementById("loginBtn");
+
+if (user) {
+  // Show username
+  loginBtn.textContent = "Hi, " + user.name;
+  loginBtn.href = "#";
+
+  // 👉 Click = logout
+  loginBtn.addEventListener("click", function () {
+    const confirmLogout = confirm("Do you want to logout?");
+    
+    if (confirmLogout) {
+      localStorage.removeItem("loggedInUser");
+      window.location.reload(); // refresh page
+    }
+  });
+}
+</script>
+<!-- LUCIDE ICONS -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+<script>
+function openForm(){
+  document.getElementById("mentorModal").classList.add("active");
+}
+
+function closeForm(){
+  document.getElementById("mentorModal").classList.remove("active");
+}
+</script>
+<script>
+function joinLiveClass() {
+  window.location.href = "live-class.html";
+}
+</script>

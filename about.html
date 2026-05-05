@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - SkillSphere</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+body{
+  background:#f5f7fb;
+}
+
+
+/* NAVBAR */
+.navbar{
+  width:100%;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(2,6,23,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #1f2937;
+}
+
+/* CONTAINER */
+.nav-container{
+  max-width:1200px;
+  margin:auto;
+  padding:16px 40px; /* 🔥 PERFECT PADDING */
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* LEFT */
+.nav-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:600;
+  font-size:18px;
+  color:#e2e8f0;
+}
+
+.nav-left svg{
+  width:22px;
+  height:22px;
+  color:#8b5cf6;
+}
+
+/* CENTER */
+.nav-center{
+  display:flex;
+  gap:30px;
+  list-style:none;
+}
+
+.nav-center a{
+  text-decoration:none;
+  color:#94a3b8;
+  font-size:15px;
+  transition:0.3s;
+  position:relative;
+}
+
+/* HOVER UNDERLINE EFFECT */
+.nav-center a::after{
+  content:"";
+  position:absolute;
+  bottom:-5px;
+  left:0;
+  width:0%;
+  height:2px;
+  background:linear-gradient(90deg,#8b5cf6,#ec4899);
+  transition:0.3s;
+}
+
+.nav-center a:hover{
+  color:#e2e8f0;
+}
+
+.nav-center a:hover::after{
+  width:100%;
+}
+
+/* RIGHT */
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+/* USER NAME */
+#userName{
+  font-size:14px;
+  color:#94a3b8;
+}
+
+/* LOGIN BUTTON */
+.login-btn{
+  padding:8px 18px;
+  border-radius:8px;
+  text-decoration:none;
+  font-size:14px;
+  color:white;
+  background:linear-gradient(90deg,#8b5cf6,#ec4899);
+  transition:0.3s;
+}
+
+.login-btn:hover{
+  box-shadow:0 5px 20px rgba(139,92,246,0.4);
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:80px 20px;
+  color:white;
+  background:linear-gradient(135deg,#2563eb,#9333ea);
+}
+
+.hero h1{
+  font-size:32px;
+  font-weight:600;
+}
+
+.hero p{
+  margin-top:10px;
+  font-size:16px;
+  opacity:0.9;
+  max-width:600px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+/* MISSION */
+.mission{
+  display:flex;
+  gap:40px;
+  padding:80px 60px;
+}
+
+.mission-text{
+  flex:1;
+}
+
+.mission-text h2{
+  font-size:26px;
+  margin-bottom:15px;
+}
+
+.mission-text p{
+  color:#555;
+  line-height:1.7;
+  margin-bottom:15px;
+}
+
+/* STATS */
+.stats{
+  flex:1;
+  background:#e6edf7;
+  border-radius:16px;
+  padding:30px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+
+.stat{
+  text-align:center;
+}
+
+.stat h3{
+  font-size:26px;
+}
+
+.blue{color:#2563eb;}
+.purple{color:#9333ea;}
+.green{color:#16a34a;}
+.orange{color:#f97316;}
+
+.stat p{
+  font-size:14px;
+  color:#555;
+}
+
+/* VALUES */
+.values{
+  text-align:center;
+  padding:80px 60px;
+}
+
+.values h2{
+  font-size:28px;
+  font-weight:600;
+  margin-bottom:40px;
+}
+
+.value-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+
+.value-card{
+  background:white;
+  padding:32px;
+  border-radius:16px;
+  border:1px solid #e5e7eb;
+  text-align:center;
+  transition:0.3s;
+}
+
+.value-card svg{
+  width:42px;
+  height:42px;
+  margin-bottom:10px;
+}
+
+.value-card h3{
+  font-size:18px;
+  font-weight:600;
+  margin:12px 0 8px;
+}
+
+.value-card p{
+  font-size:14px;
+  color:#6b7280;
+  line-height:1.6;
+}
+
+/* CTA */
+.cta{
+  margin:80px 80px;
+  padding:60px;
+  text-align:center;
+  border-radius:24px;
+  color:white;
+  background:linear-gradient(135deg,#2563eb,#9333ea);
+}
+
+.cta h2{
+  font-size:28px;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.cta p{
+  font-size:16px;
+  opacity:0.9;
+}
+
+
+/* FOOTER */
+.footer {
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 70px 0 20px;
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* GRID */
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+/* LOGO */
+.logo {
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* LOGO ICON */
+.logo svg {
+  width: 20px;
+  height: 20px;
+  stroke: #60a5fa;
+}
+
+/* TEXT */
+.footer-text {
+  margin-top: 15px;
+  color: #9ca3af;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* HEADINGS */
+.footer-col h4 {
+  margin-bottom: 15px;
+  font-size: 15px;
+}
+
+/* LINKS */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+}
+
+.footer-col a {
+  text-decoration: none;
+  color: #9ca3af;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.footer-col a:hover {
+  color: #ffffff;
+}
+
+/* CONTACT */
+.footer-col p {
+  font-size: 14px;
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+
+/* SOCIAL ICONS */
+.socials {
+  display: flex;
+  gap: 16px;
+}
+
+.socials a {
+  color: #9ca3af;
+  transition: all 0.3s ease;
+}
+
+.socials svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
+}
+
+.socials a:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* BOTTOM */
+.footer-bottom {
+  margin-top: 40px;
+  border-top: 1px solid #1f2937;
+  text-align: center;
+  padding-top: 20px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+
+    <!-- LEFT -->
+    <div class="nav-left">
+      <i data-lucide="graduation-cap"></i>
+      <span>SkillSphere</span>
+    </div>
+
+    <!-- CENTER -->
+    <ul class="nav-center">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+
+    <!-- RIGHT -->
+    <div class="nav-right">
+      <span id="userName"></span>
+      <a href="auth.html" class="login-btn" id="loginBtn">Login</a>
+    </div>
+
+  </div>
+</nav>
+<!-- HERO -->
+<section class="hero">
+  <h1>About SkillSphere</h1>
+  <p>We're on a mission to bridge the gap between education and employment, helping students become job-ready professionals.</p>
+</section>
+
+<!-- MISSION -->
+<section class="mission">
+  <div class="mission-text">
+    <h2>Our Mission</h2>
+    <p>SkillSphere was founded with a simple yet powerful vision: to make quality tech education accessible to everyone and help students transition from learning to earning.</p>
+    <p>We provide structured learning paths, hands-on projects, and expert mentorship to ensure our students develop real-world skills.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <h3 class="blue">50K+</h3>
+      <p>Students</p>
+    </div>
+    <div class="stat">
+      <h3 class="purple">200+</h3>
+      <p>Courses</p>
+    </div>
+    <div class="stat">
+      <h3 class="green">95%</h3>
+      <p>Success Rate</p>
+    </div>
+    <div class="stat">
+      <h3 class="orange">100+</h3>
+      <p>Mentors</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+  <h2>Our Values</h2>
+
+  <div class="value-grid">
+
+    <div class="value-card">
+      <svg fill="#2563eb" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" stroke="#2563eb" stroke-width="2" fill="none"/>
+        <circle cx="12" cy="12" r="5" stroke="#2563eb" stroke-width="2" fill="none"/>
+        <circle cx="12" cy="12" r="2" fill="#2563eb"/>
+      </svg>
+      <h3>Goal-Oriented</h3>
+      <p>Every course is designed with clear career outcomes in mind</p>
+    </div>
+
+    <div class="value-card">
+      <svg fill="#9333ea" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+      </svg>
+      <h3>Student-Centric</h3>
+      <p>Your success is our priority, with personalized support</p>
+    </div>
+
+    <div class="value-card">
+      <svg fill="#16a34a" viewBox="0 0 24 24">
+        <path d="M12 2l4 4h4v6c0 5-4 9-8 10-4-1-8-5-8-10V6h4z"/>
+      </svg>
+      <h3>Quality First</h3>
+      <p>Industry-expert instructors and updated curriculum</p>
+    </div>
+
+    <div class="value-card">
+      <svg fill="#f97316" viewBox="0 0 24 24">
+        <path d="M3 17l6-6 4 4 8-8"/>
+      </svg>
+      <h3>Continuous Growth</h3>
+      <p>Always evolving to match industry demands</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Ready to Start Your Journey?</h2>
+  <p>Join thousands of students who have transformed their careers</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+
+    <!-- LEFT -->
+    <div class="footer-col">
+      <h3 class="logo">
+        <i data-lucide="graduation-cap"></i> Skillsphere
+      </h3>
+      <p class="footer-text">
+        Empowering students to learn skills, build careers, and become job-ready professionals.
+      </p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Courses</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Email: skillsphere@gmail.com</p>
+      <p>Phone: 0000000000</p>
+      <p>Address: pdtr,</p>
+    </div>
+
+    <!-- SOCIAL -->
+    <div class="footer-col">
+      <h4>Follow Us</h4>
+      <div class="socials">
+        <a href="#"><i data-lucide="facebook"></i></a>
+        <a href="#"><i data-lucide="twitter"></i></a>
+        <a href="#"><i data-lucide="linkedin"></i></a>
+        <a href="#"><i data-lucide="instagram"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+    © 2026 Skillsphere. All rights reserved.
+  </div>
+</footer>
+<script>
+const user = JSON.parse(localStorage.getItem("loggedInUser"));
+const loginBtn = document.getElementById("loginBtn");
+
+if (user) {
+  // Show username
+  loginBtn.textContent = "Hi, " + user.name;
+  loginBtn.href = "#";
+
+  // 👉 Click = logout
+  loginBtn.addEventListener("click", function () {
+    const confirmLogout = confirm("Do you want to logout?");
+    
+    if (confirmLogout) {
+      localStorage.removeItem("loggedInUser");
+      window.location.reload(); // refresh page
+    }
+  });
+}
+</script>
+<!-- LUCIDE ICONS -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  lucide.createIcons();
+</script>
+
+</body>
+</html>

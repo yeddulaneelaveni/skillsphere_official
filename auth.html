@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auth</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f5f7fb;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* LEFT */
+.left {
+  flex: 1;
+  background: linear-gradient(135deg, #2563eb, #9333ea);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.left-content {
+  max-width: 400px;
+}
+
+.left h1 {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.left p {
+  opacity: 0.9;
+}
+
+/* RIGHT */
+.right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-box {
+  width: 100%;
+  max-width: 400px;
+}
+
+.form-box h2 {
+  margin-bottom: 20px;
+}
+
+/* INPUT */
+input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+input:focus {
+  border-color: #2563eb;
+  outline: none;
+}
+
+/* BUTTON */
+.btn {
+  width: 100%;
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #1d4ed8;
+}
+
+.switch {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.switch a {
+  color: #2563eb;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- LEFT -->
+  <div class="left">
+    <div class="left-content">
+      <h1 id="title">Welcome Back 👋</h1>
+      <p id="subtitle">Login to continue your journey</p>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <div class="form-box">
+
+      <!-- LOGIN -->
+      <form id="loginForm">
+        <h2>Login</h2>
+
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+
+        <button class="btn">Login</button>
+
+        <p class="switch">
+          Don't have an account? <a onclick="showSignup()">Sign up</a>
+        </p>
+      </form>
+
+      <!-- SIGNUP -->
+      <form id="signupForm" class="hidden">
+        <h2>Sign Up</h2>
+
+        <input type="text" id="signupName" placeholder="Full Name" required>
+        <input type="email" id="signupEmail" placeholder="Email" required>
+        <input type="password" id="signupPassword" placeholder="Password" required>
+
+        <button class="btn">Sign Up</button>
+
+        <p class="switch">
+          Already have an account? <a onclick="showLogin()">Login</a>
+        </p>
+      </form>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+// SWITCH UI
+function showSignup() {
+  document.getElementById("loginForm").classList.add("hidden");
+  document.getElementById("signupForm").classList.remove("hidden");
+
+  document.getElementById("title").innerText = "Join Us 🚀";
+  document.getElementById("subtitle").innerText = "Create your account and start learning";
+}
+
+function showLogin() {
+  document.getElementById("signupForm").classList.add("hidden");
+  document.getElementById("loginForm").classList.remove("hidden");
+
+  document.getElementById("title").innerText = "Welcome Back 👋";
+  document.getElementById("subtitle").innerText = "Login to continue your journey";
+}
+
+// SIGNUP
+document.getElementById("signupForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const name = document.getElementById("signupName").value;
+  const email = document.getElementById("signupEmail").value;
+  const password = document.getElementById("signupPassword").value;
+
+  const user = { name, email, password };
+
+  localStorage.setItem("user", JSON.stringify(user));
+
+  alert("Signup successful! Please login.");
+  showLogin();
+});
+
+// LOGIN
+document.getElementById("loginForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  const storedUser = JSON.parse(localStorage.getItem("user"));
+
+  if (storedUser && storedUser.email === email && storedUser.password === password) {
+    
+    // ✅ STORE LOGGED USER
+    localStorage.setItem("loggedInUser", JSON.stringify(storedUser));
+
+    // ✅ REDIRECT
+    window.location.href = "index.html";
+
+  } else {
+    alert("Invalid email or password");
+  }
+});
+</script>
+
+</body>
+</html>
